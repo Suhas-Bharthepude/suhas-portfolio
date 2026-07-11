@@ -134,21 +134,21 @@ export function Navbar() {
       initial={reduce ? false : { opacity: 0, y: -8 }}
       animate={reduce ? undefined : { opacity: 1, y: 0 }}
       transition={{ duration: 0.4, ease: "easeOut" }}
-      className="sticky top-0 z-50 border-b border-border bg-background/80 backdrop-blur"
+      className="sticky top-0 z-50 border-b border-line bg-bg/80 backdrop-blur"
     >
       <a
         href="#main-content"
-        className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded-md focus:border focus:border-border focus:bg-background focus:px-4 focus:py-2 focus:text-sm focus:font-medium focus:text-foreground"
+        className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded-md focus:border focus:border-line focus:bg-bg focus:px-4 focus:py-2 focus:text-sm focus:font-medium focus:text-fg"
       >
         Skip to content
       </a>
 
       <nav aria-label="Primary">
-        <div className="mx-auto max-w-3xl px-6">
+        <div className="mx-auto max-w-4xl px-6">
           <div className="flex h-16 items-center justify-between gap-6">
             <a
               href="#home"
-              className="font-medium text-foreground"
+              className="font-medium text-fg"
             >
               Suhas Bharthepude
             </a>
@@ -165,8 +165,8 @@ export function Navbar() {
                         aria-current={isActive ? "true" : undefined}
                         className={`border-b-2 pb-0.5 text-sm transition-colors ${
                           isActive
-                            ? "border-accent text-foreground"
-                            : "border-transparent text-muted hover:text-foreground"
+                            ? "border-amber text-amber"
+                            : "border-transparent text-fg-dim hover:text-amber"
                         }`}
                       >
                         {section.label}
@@ -183,7 +183,7 @@ export function Navbar() {
                     href={social.href}
                     aria-label={social.label}
                     {...externalProps(social.external)}
-                    className="rounded-md p-2 text-muted transition-colors hover:text-foreground"
+                    className="rounded-md p-2 text-fg-dim transition-colors hover:text-amber"
                   >
                     {social.icon}
                   </a>
@@ -198,7 +198,7 @@ export function Navbar() {
               aria-expanded={open}
               aria-controls="mobile-menu"
               onClick={() => setOpen((prev) => !prev)}
-              className="flex h-11 w-11 items-center justify-center rounded-md text-foreground transition-colors hover:bg-surface md:hidden"
+              className="flex h-11 w-11 items-center justify-center rounded-md text-fg transition-colors hover:bg-surface md:hidden"
             >
               {open ? (
                 <svg
@@ -240,9 +240,9 @@ export function Navbar() {
               animate={{ opacity: 1, y: 0 }}
               exit={reduce ? { opacity: 1 } : { opacity: 0, y: -8 }}
               transition={{ duration: 0.2, ease: "easeOut" }}
-              className="border-t border-border md:hidden"
+              className="border-t border-line md:hidden"
             >
-              <div className="mx-auto max-w-3xl px-6 py-2">
+              <div className="mx-auto max-w-4xl px-6 py-2">
                 <ul className="flex flex-col">
                   {SECTIONS.map((section) => {
                     const isActive = active === section.id;
@@ -254,8 +254,8 @@ export function Navbar() {
                           aria-current={isActive ? "true" : undefined}
                           className={`flex min-h-[44px] items-center text-base transition-colors ${
                             isActive
-                              ? "text-foreground"
-                              : "text-muted hover:text-foreground"
+                              ? "text-amber"
+                              : "text-fg-dim hover:text-amber"
                           }`}
                         >
                           {section.label}
@@ -265,7 +265,7 @@ export function Navbar() {
                   })}
                 </ul>
 
-                <div className="mt-2 flex items-center gap-2 border-t border-border pt-2">
+                <div className="mt-2 flex items-center gap-2 border-t border-line pt-2">
                   {SOCIALS.map((social) => (
                     <a
                       key={social.href}
@@ -273,7 +273,7 @@ export function Navbar() {
                       aria-label={social.label}
                       onClick={closeMenu}
                       {...externalProps(social.external)}
-                      className="flex h-11 w-11 items-center justify-center rounded-md text-muted transition-colors hover:text-foreground"
+                      className="flex h-11 w-11 items-center justify-center rounded-md text-fg-dim transition-colors hover:text-amber"
                     >
                       {social.icon}
                     </a>
