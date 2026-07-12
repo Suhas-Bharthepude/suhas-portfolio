@@ -10,16 +10,43 @@ const mono = JetBrains_Mono({
   display: "swap",
 });
 
+const SITE_URL = "https://suhasbharthepude.vercel.app";
+const DESCRIPTION =
+  "Suhas Bharthepude — Computer Science and Business student at Northeastern building machine learning and full-stack systems. Published ML researcher, open to SWE internships.";
+
 export const metadata: Metadata = {
-  metadataBase: new URL("https://suhas-portfolio.vercel.app"),
-  title: "Suhas Bharthepude",
-  description:
-    "Suhas Bharthepude is a Computer Science and Business Administration student at Northeastern University building machine learning and full-stack systems.",
+  metadataBase: new URL(SITE_URL),
+  title: {
+    default: "Suhas Bharthepude",
+    template: "%s · Suhas Bharthepude",
+  },
+  description: DESCRIPTION,
+  keywords: [
+    "Suhas Bharthepude",
+    "Northeastern University",
+    "machine learning",
+    "ML research",
+    "full-stack engineer",
+    "software engineering intern",
+    "computer science",
+    "medical image segmentation",
+    "active learning",
+  ],
+  authors: [{ name: "Suhas Bharthepude", url: SITE_URL }],
+  creator: "Suhas Bharthepude",
+  // og:image and twitter:image are supplied automatically by the
+  // app/opengraph-image.tsx and app/twitter-image.tsx file conventions.
   openGraph: {
-    title: "Suhas Bharthepude",
-    description:
-      "Computer Science and Business Administration at Northeastern. Machine learning research and full-stack engineering.",
     type: "website",
+    url: SITE_URL,
+    siteName: "Suhas Bharthepude",
+    title: "Suhas Bharthepude",
+    description: DESCRIPTION,
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Suhas Bharthepude",
+    description: DESCRIPTION,
   },
 };
 
