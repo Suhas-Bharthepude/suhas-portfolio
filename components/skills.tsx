@@ -1,6 +1,7 @@
 "use client";
 
-import { motion, useReducedMotion } from "motion/react";
+import { motion } from "motion/react";
+import { usePrefersReducedMotion } from "@/lib/use-prefers-reduced-motion";
 
 type SkillGroup = { label: string; items: string[] };
 
@@ -9,55 +10,56 @@ type SkillGroup = { label: string; items: string[] };
 const SKILL_GROUPS: SkillGroup[] = [
   {
     label: "languages",
-    items: ["Python", "TypeScript", "JavaScript", "Java", "SQL"],
+    items: ["Python", "JavaScript", "Java", "SQL"],
   },
   {
     label: "machine learning",
     items: [
       "PyTorch",
       "Hugging Face",
-      "scikit-learn",
       "NumPy",
       "pandas",
       "U-Net",
       "active learning",
       "medical image segmentation",
+      "Claude Code",
     ],
   },
   {
     label: "backend",
-    items: [
-      "FastAPI",
-      "SQLAlchemy",
-      "Pydantic",
-      "asyncio",
-      "WebSockets",
-      "REST APIs",
-      "JWT auth",
-    ],
+    items: ["FastAPI", "SQLAlchemy", "Pydantic", "asyncio", "REST APIs", "JWT auth"],
   },
   {
     label: "frontend",
-    items: ["React", "Next.js", "Vite", "Tailwind CSS", "Motion"],
+    items: ["React", "Vite", "Tailwind CSS"],
   },
   {
     label: "data",
-    items: ["PostgreSQL", "DuckDB", "Supabase", "Power BI", "DAX"],
+    items: ["PostgreSQL", "DuckDB", "Neon"],
   },
   {
     label: "infrastructure",
     items: ["Docker", "Git", "GitHub", "Vercel", "Render", "CI/CD"],
   },
+  {
+    label: "testing",
+    items: ["Playwright", "pytest", "GitHub Actions"],
+  },
 ];
 
 export function Skills() {
-  const reduce = useReducedMotion();
+  const reduce = usePrefersReducedMotion();
 
   // Scroll reveal: fade + small upward slide, once. Under reduced motion,
-  // render everything in its final state with no animation.
+  // render everything in its final state with no animation (animating to the
+  // end values instantly, since the preference is only known after hydration).
   const reveal = (delay: number) =>
     reduce
-      ? { initial: false as const }
+      ? {
+          initial: false as const,
+          animate: { opacity: 1, y: 0 },
+          transition: { duration: 0 },
+        }
       : {
           initial: { opacity: 0, y: 12 },
           whileInView: { opacity: 1, y: 0 },

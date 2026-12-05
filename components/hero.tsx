@@ -1,11 +1,13 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import { motion, useReducedMotion } from "motion/react";
+import { useEffect, useState, useSyncExternalStore } from "react";
+import { motion } from "motion/react";
 
 import { TradingBackground } from "@/components/trading-background";
+import { usePrefersReducedMotion } from "@/lib/use-prefers-reduced-motion";
 
 const NAME = "Suhas Bharthepude";
+const RESUME_URL = "/Suhas-Bharthepude-Resume.pdf";
 const ROLE = "cs + business @ northeastern // ml systems and full-stack";
 
 // The three terminal lines, typed strictly in order, top to bottom. `prefix`
@@ -53,41 +55,48 @@ function markTypedThisSession() {
   }
 }
 
+// Whether the typing had already played this session when the page loaded.
+// Read once and cached, so marking it complete at the end of this visit's
+// animation doesn't flip the hero into its "skip" state mid-page.
+let typedAtLoad: boolean | undefined;
+function getTypedAtLoad(): boolean {
+  if (typedAtLoad === undefined) typedAtLoad = hasTypedThisSession();
+  return typedAtLoad;
+}
+const subscribeNever = () => () => {};
+const getTypedOnServer = () => false;
+
+const FULL_COUNTS = LINES.map((l) => l.typed.length);
+const EMPTY_COUNTS = LINES.map(() => 0);
+
 export function Hero() {
-  const reduce = useReducedMotion();
+  const reduce = usePrefersReducedMotion();
+  // false on the server and during hydration, so the first client render
+  // matches the server HTML; the real value applies right after hydration.
+  const typedBefore = useSyncExternalStore(
+    subscribeNever,
+    getTypedAtLoad,
+    getTypedOnServer,
+  );
+
+  // Skip typing when reduced motion is preferred or it already played this
+  // session: all lines complete, cursor resting, status visible, no timers.
+  const skip = reduce || typedBefore;
 
   // Number of typed characters revealed per line, and which line the single
-  // cursor currently sits on. Initialized to the final state under reduced
-  // motion so there is no typing.
-  const [counts, setCounts] = useState<number[]>(() =>
-    reduce ? LINES.map((l) => l.typed.length) : LINES.map(() => 0),
-  );
-  const [activeLine, setActiveLine] = useState<number>(() =>
-    reduce ? LINES.length : 0,
-  );
+  // cursor currently sits on, while the typing animation runs.
+  const [counts, setCounts] = useState<number[]>(EMPTY_COUNTS);
+  const [activeLine, setActiveLine] = useState<number>(0);
 
-  // Whether this mount skips the animation (reduced motion, or already played
-  // this session). Drives the status line's instant-vs-fade behavior too.
-  const [skip, setSkip] = useState(false);
+  // What is actually shown: the final state when skipping, otherwise the
+  // animation's progress.
+  const shownCounts = skip ? FULL_COUNTS : counts;
+  const shownLine = skip ? LINES.length : activeLine;
 
   useEffect(() => {
-    const full = LINES.map((l) => l.typed.length);
-
-    // Skip typing when reduced motion is preferred or it already played this
-    // session: render all lines complete, cursor resting, status visible, no
-    // timers — exactly like the reduced-motion path.
-    if (reduce || hasTypedThisSession()) {
-      setSkip(true);
-      setCounts(full);
-      setActiveLine(LINES.length);
-      return;
-    }
+    if (skip) return;
 
     // Type each line to completion, then the next, one character at a time.
-    setSkip(false);
-    setCounts(LINES.map(() => 0));
-    setActiveLine(0);
-
     let cancelled = false;
     const timers: ReturnType<typeof setTimeout>[] = [];
     const wait = (fn: () => void, ms: number) => {
@@ -133,12 +142,11 @@ export function Hero() {
       cancelled = true;
       timers.forEach(clearTimeout);
     };
-  }, [reduce]);
+  }, [skip]);
 
   // Exactly one cursor: on the line currently typing, or resting on the last
   // line once everything is done.
-  const cursorLine =
-    activeLine >= LINES.length ? LINES.length - 1 : activeLine;
+  const cursorLine = shownLine >= LINES.length ? LINES.length - 1 : shownLine;
 
   // When skipping (reduced motion or already typed this session), the status
   // line is visible immediately; otherwise it fades in after typing completes.
@@ -163,7 +171,7 @@ export function Hero() {
       </span>
       <span className="absolute inset-0">
         {prefix}
-        {typed.slice(0, counts[lineIndex])}
+        {typed.slice(0, shownCounts[lineIndex])}
         {cursorLine === lineIndex && (
           <span className="hero-cursor ml-2 h-[1em] w-[0.6em] bg-amber align-[-0.12em]" />
         )}
@@ -204,11 +212,30 @@ export function Hero() {
           </p>
         </div>
 
-        {/* 4. Status line, near the bottom, fades in last */}
-        <motion.p {...fadeIn(STATUS_DELAY)} className="text-sm text-fg-faint">
-          {"> "}
-          <span className="text-amber">open</span> to swe internships
-        </motion.p>
+        {/* 4. Status line + resume link, near the bottom, fades in last.
+            Keyed on skip: skip is only known after hydration, and changing
+            props can't cancel the already-scheduled fade, so remount to show
+            it immediately when skipping. */}
+        <motion.div
+          key={skip ? "static" : "fade"}
+          {...fadeIn(STATUS_DELAY)}
+          className="flex flex-wrap items-center justify-between gap-x-6 gap-y-2"
+        >
+          <p className="text-sm text-fg-faint">
+            {"> "}
+            <span className="text-amber">open</span> to spring and fall co-ops
+          </p>
+          <a
+            href={RESUME_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Resume PDF (opens in a new tab)"
+            className="inline-flex min-h-[44px] items-center gap-1 text-sm text-fg-dim underline-offset-4 transition-colors hover:text-amber hover:underline"
+          >
+            resume
+            <span aria-hidden="true">↗</span>
+          </a>
+        </motion.div>
       </div>
     </section>
   );

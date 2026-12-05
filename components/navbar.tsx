@@ -1,15 +1,18 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import { AnimatePresence, motion } from "motion/react";
+import { usePrefersReducedMotion } from "@/lib/use-prefers-reduced-motion";
 
 type SectionLink = { id: string; label: string };
 
 const SECTIONS: SectionLink[] = [
+  { id: "education", label: "Education" },
   { id: "experience", label: "Experience" },
   { id: "publications", label: "Publications" },
   { id: "projects", label: "Projects" },
   { id: "skills", label: "Skills" },
+  { id: "resume", label: "Resume" },
   { id: "contact", label: "Contact" },
 ];
 
@@ -91,7 +94,7 @@ function externalProps(external: boolean) {
 export function Navbar() {
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState<string | null>(null);
-  const reduce = useReducedMotion();
+  const reduce = usePrefersReducedMotion();
 
   // Highlight the section currently in view. Sections may not exist yet,
   // so we observe only the targets that are actually present.
@@ -130,7 +133,10 @@ export function Navbar() {
   const closeMenu = () => setOpen(false);
 
   return (
+    // The reduced-motion preference is only known after hydration, so remount
+    // the header when it resolves to drop the in-flight entrance fade.
     <motion.header
+      key={reduce ? "static" : "animated"}
       initial={reduce ? false : { opacity: 0, y: -8 }}
       animate={reduce ? undefined : { opacity: 1, y: 0 }}
       transition={{ duration: 0.4, ease: "easeOut" }}
@@ -144,17 +150,17 @@ export function Navbar() {
       </a>
 
       <nav aria-label="Primary">
-        <div className="mx-auto max-w-4xl px-6">
+        <div className="mx-auto max-w-5xl px-6">
           <div className="flex h-16 items-center justify-between gap-6">
             <a
               href="#home"
-              className="font-medium text-fg"
+              className="whitespace-nowrap font-medium text-fg"
             >
               Suhas Bharthepude
             </a>
 
             {/* Desktop links + social icons */}
-            <div className="hidden items-center gap-8 md:flex">
+            <div className="hidden items-center gap-8 lg:flex">
               <ul className="flex items-center gap-6">
                 {SECTIONS.map((section) => {
                   const isActive = active === section.id;
@@ -198,7 +204,7 @@ export function Navbar() {
               aria-expanded={open}
               aria-controls="mobile-menu"
               onClick={() => setOpen((prev) => !prev)}
-              className="flex h-11 w-11 items-center justify-center rounded-md text-fg transition-colors hover:bg-surface md:hidden"
+              className="flex h-11 w-11 items-center justify-center rounded-md text-fg transition-colors hover:bg-surface lg:hidden"
             >
               {open ? (
                 <svg
@@ -240,9 +246,9 @@ export function Navbar() {
               animate={{ opacity: 1, y: 0 }}
               exit={reduce ? { opacity: 1 } : { opacity: 0, y: -8 }}
               transition={{ duration: 0.2, ease: "easeOut" }}
-              className="border-t border-line md:hidden"
+              className="border-t border-line lg:hidden"
             >
-              <div className="mx-auto max-w-4xl px-6 py-2">
+              <div className="mx-auto max-w-5xl px-6 py-2">
                 <ul className="flex flex-col">
                   {SECTIONS.map((section) => {
                     const isActive = active === section.id;

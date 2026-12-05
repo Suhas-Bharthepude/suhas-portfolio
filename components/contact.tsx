@@ -1,7 +1,8 @@
 "use client";
 
 import { useState } from "react";
-import { motion, useReducedMotion } from "motion/react";
+import { motion } from "motion/react";
+import { usePrefersReducedMotion } from "@/lib/use-prefers-reduced-motion";
 
 const FORMSPREE_ENDPOINT = "https://formspree.io/f/mnjeapvz";
 
@@ -54,7 +55,7 @@ const fieldClass =
   "mt-2 w-full rounded-md border border-line bg-bg px-3 py-2 font-mono text-sm text-fg placeholder:text-fg-faint transition-colors focus:border-amber";
 
 export function Contact() {
-  const reduce = useReducedMotion();
+  const reduce = usePrefersReducedMotion();
 
   const [values, setValues] = useState({ name: "", email: "", message: "" });
   const [gotcha, setGotcha] = useState("");
@@ -113,10 +114,15 @@ export function Contact() {
   }
 
   // Scroll reveal: fade + small upward slide, once. Under reduced motion,
-  // render everything in its final state with no animation.
+  // render everything in its final state with no animation (animating to the
+  // end values instantly, since the preference is only known after hydration).
   const reveal = (delay: number) =>
     reduce
-      ? { initial: false as const }
+      ? {
+          initial: false as const,
+          animate: { opacity: 1, y: 0 },
+          transition: { duration: 0 },
+        }
       : {
           initial: { opacity: 0, y: 12 },
           whileInView: { opacity: 1, y: 0 },
@@ -137,8 +143,8 @@ export function Contact() {
             <span aria-hidden="true">{"> "}</span>contact
           </h2>
           <p className="mt-3 text-base text-fg-dim">
-            Open to SWE internships and happy to talk. Drop a message or reach
-            out directly.
+            Open to spring and fall co-ops in AI and software engineering.
+            Happy to talk.
           </p>
         </motion.header>
 

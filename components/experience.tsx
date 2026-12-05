@@ -1,6 +1,7 @@
 "use client";
 
-import { motion, useReducedMotion } from "motion/react";
+import { motion } from "motion/react";
+import { usePrefersReducedMotion } from "@/lib/use-prefers-reduced-motion";
 
 type Experience = {
   title: string;
@@ -15,23 +16,21 @@ const EXPERIENCE: Experience[] = [
   {
     title: "Machine Learning Research Intern",
     org: "MIG Lab, Northeastern University",
-    location: "Boston, MA",
-    dates: "Nov 2025 — Present",
-    current: true,
+    location: "New York, NY",
+    dates: "Nov 2025 — Aug 2026",
     bullets: [
-      "Built a Python ML pipeline that trains a lung segmentation model on only 50 labeled images, reaching 94.1% accuracy and cutting annotation cost by 87.5% versus a fully supervised baseline",
-      "Designed a 5-stage active learning system that learns from unlabeled data, measures distribution shift between two hospital datasets, and selects the highest-value images to label",
-      "Validated generalization on 100 held-out test images across two hospital datasets; co-authored a research paper on cross-domain active learning for lung segmentation",
+      "Co-authored XSSR, a label-efficient method for chest X-ray segmentation accepted to AIiH 2026 (Springer LNCS)",
+      "Trained a masked autoencoder in PyTorch on 138 unlabeled X-rays and built a novelty and diversity scoring method that picked the 50 most useful images to label instead of all 400, reaching 0.941 Dice vs. 0.965 for a fully supervised model (87.5% less labeling)",
+      "Diagnosed cross-hospital domain shift with t-SNE and validated generalization on 100 held-out test images",
     ],
   },
   {
     title: "Business Intern",
     org: "Walpole Chamber of Commerce",
     location: "Walpole, MA",
-    dates: "Jul 2024 — Aug 2024",
+    dates: "Jul 2024 — Sep 2024",
     bullets: [
-      "Rebuilt the membership tracking system in Excel, consolidating fragmented records into one structured database supporting outreach to 100+ local businesses",
-      "Designed and distributed monthly digital newsletters, standardizing the chamber's communication workflow",
+      "Created and ran a member feedback survey to learn what members needed, pitched the membership product through cold outreach, and produced monthly digital newsletters",
     ],
   },
   {
@@ -45,7 +44,7 @@ const EXPERIENCE: Experience[] = [
     ],
   },
   {
-    title: "Beta-tester",
+    title: "Software Beta Tester",
     org: "Knowt Inc.",
     location: "Remote",
     dates: "Mar 2023 — Aug 2024",
@@ -57,13 +56,18 @@ const EXPERIENCE: Experience[] = [
 ];
 
 export function Experience() {
-  const reduce = useReducedMotion();
+  const reduce = usePrefersReducedMotion();
 
   // Scroll reveal: fade + small upward slide, once. Under reduced motion,
-  // render everything in its final state with no animation.
+  // render everything in its final state with no animation (animating to the
+  // end values instantly, since the preference is only known after hydration).
   const reveal = (delay: number) =>
     reduce
-      ? { initial: false as const }
+      ? {
+          initial: false as const,
+          animate: { opacity: 1, y: 0 },
+          transition: { duration: 0 },
+        }
       : {
           initial: { opacity: 0, y: 12 },
           whileInView: { opacity: 1, y: 0 },

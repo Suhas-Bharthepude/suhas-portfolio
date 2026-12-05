@@ -12,7 +12,7 @@ const mono = JetBrains_Mono({
 
 const SITE_URL = "https://suhasbharthepude.vercel.app";
 const DESCRIPTION =
-  "Suhas Bharthepude — Computer Science and Business student at Northeastern building machine learning and full-stack systems. Published ML researcher, open to SWE internships.";
+  "Suhas Bharthepude, Computer Science and Business student at Northeastern building AI and full-stack systems. ML researcher, open to spring and fall co-ops.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -27,7 +27,7 @@ export const metadata: Metadata = {
     "machine learning",
     "ML research",
     "full-stack engineer",
-    "software engineering intern",
+    "software engineering co-op",
     "computer science",
     "medical image segmentation",
     "active learning",

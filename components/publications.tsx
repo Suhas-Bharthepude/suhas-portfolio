@@ -1,7 +1,8 @@
 "use client";
 
 import { Fragment } from "react";
-import { motion, useReducedMotion } from "motion/react";
+import { motion } from "motion/react";
+import { usePrefersReducedMotion } from "@/lib/use-prefers-reduced-motion";
 
 type Publication = {
   title: string;
@@ -31,7 +32,7 @@ const PUBLICATIONS: Publication[] = [
     venue: "AIiH 2026",
     year: 2026,
     type: "Conference paper",
-    status: "Published",
+    status: "Accepted",
     arxivId: "2606.04301",
     arxivUrl: "https://arxiv.org/abs/2606.04301",
     doiUrl: "", // TODO: Springer proceedings DOI, not published yet (link stays hidden while empty)
@@ -80,13 +81,18 @@ function ActionLink({
 }
 
 export function Publications() {
-  const reduce = useReducedMotion();
+  const reduce = usePrefersReducedMotion();
 
   // Scroll reveal: fade + small upward slide, once. Under reduced motion,
-  // render everything in its final state with no animation.
+  // render everything in its final state with no animation (animating to the
+  // end values instantly, since the preference is only known after hydration).
   const reveal = (delay: number) =>
     reduce
-      ? { initial: false as const }
+      ? {
+          initial: false as const,
+          animate: { opacity: 1, y: 0 },
+          transition: { duration: 0 },
+        }
       : {
           initial: { opacity: 0, y: 12 },
           whileInView: { opacity: 1, y: 0 },
@@ -120,9 +126,9 @@ export function Publications() {
               <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 font-mono text-xs text-fg-faint">
                 <div className="flex flex-wrap items-center gap-x-2">
                   <span>{pub.venue}</span>
-                  <span aria-hidden="true">//</span>
+                  <span aria-hidden="true">{"//"}</span>
                   <span>{pub.year}</span>
-                  <span aria-hidden="true">//</span>
+                  <span aria-hidden="true">{"//"}</span>
                   <span>{pub.type}</span>
                 </div>
                 <span className="text-amber">{pub.status}</span>
