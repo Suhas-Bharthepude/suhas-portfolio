@@ -9,7 +9,6 @@ type Publication = {
   shortName?: string;
   authors: string;
   venue: string;
-  year: number;
   type: string;
   status: string;
   arxivId: string;
@@ -30,7 +29,6 @@ const PUBLICATIONS: Publication[] = [
     authors:
       "Byunghyun Ko, Aleksei Anisimov, Kobe Ke, Suhas Bharthepude, Jeongkyu Lee",
     venue: "AIiH 2026",
-    year: 2026,
     type: "Conference paper",
     status: "Accepted",
     arxivId: "2606.04301",
@@ -38,7 +36,7 @@ const PUBLICATIONS: Publication[] = [
     doiUrl: "", // TODO: Springer proceedings DOI, not published yet (link stays hidden while empty)
     codeUrl: "", // omitted unless non-empty
     summary:
-      "Training a medical image segmentation model normally means an expert has to hand-label a huge pile of scans, which is slow and expensive. It gets even harder when the scans you care about come from different scanners, sites, or patient groups than the data you trained on. XSSR cuts that labeling work down. It first learns the shape of the data on its own using a masked autoencoder, with no labels needed, then scores every unlabeled target scan on how representative, novel, and diverse it is and asks an expert to label only the small set that matters most. On chest X-ray, retina, and prostate MRI it holds up to 99.3 percent of full-data accuracy while labeling only about 5 percent of the scans. That directly attacks the biggest bottleneck in building real clinical imaging models.",
+      "Training a medical image segmentation model normally means an expert has to hand-label a huge pile of scans, which is slow and expensive. It gets even harder when the scans you care about come from different scanners, sites, or patient groups than the data you trained on. XSSR cuts that labeling work down. It first learns the shape of the data on its own using a masked autoencoder, with no labels needed, then scores every unlabeled target scan on how representative, novel, and diverse it is and asks an expert to label only the small set that matters most. Across the full paper's three datasets (chest X-ray, retina, and prostate MRI), it holds up to 99.3 percent of full-data accuracy while labeling only about 5 percent of the scans. That directly attacks the biggest bottleneck in building real clinical imaging models.",
   },
 ];
 
@@ -103,12 +101,12 @@ export function Publications() {
   return (
     <section
       id="publications"
-      className="scroll-mt-24 px-6 py-24 md:px-12 md:py-32 lg:px-6 xl:px-42"
+      className="scroll-mt-24 px-6 py-12 md:px-12 md:py-16 lg:px-6 xl:px-42"
     >
       <div className="mx-auto max-w-content">
         <motion.header {...reveal(0)}>
-          <h2 className="font-mono text-sm text-fg-faint">
-            <span aria-hidden="true">{"> "}</span>publications
+          <h2 className="font-mono text-lg font-medium text-fg md:text-xl">
+            <span aria-hidden="true" className="text-amber">{"> "}</span>publications
           </h2>
           <p className="mt-1 font-mono text-sm text-fg-faint">
             {PUBLICATIONS.length} peer-reviewed
@@ -122,12 +120,10 @@ export function Publications() {
               {...reveal(0.1 + i * 0.08)}
               className="rounded-xl border border-line bg-surface p-6 md:p-8"
             >
-              {/* Metadata readout: venue // year // type, with the status in amber */}
+              {/* Metadata readout: venue // type, with the status in amber */}
               <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 font-mono text-xs text-fg-faint">
                 <div className="flex flex-wrap items-center gap-x-2">
                   <span>{pub.venue}</span>
-                  <span aria-hidden="true">{"//"}</span>
-                  <span>{pub.year}</span>
                   <span aria-hidden="true">{"//"}</span>
                   <span>{pub.type}</span>
                 </div>
@@ -144,8 +140,8 @@ export function Publications() {
                 {renderAuthors(pub.authors)}
               </p>
 
-              {/* Plain-language summary */}
-              <p className="mt-4 text-base leading-relaxed text-fg-dim">
+              {/* Plain-language summary (sans, for long-form reading) */}
+              <p className="mt-4 font-sans text-base leading-relaxed text-fg-dim">
                 {pub.summary}
               </p>
 

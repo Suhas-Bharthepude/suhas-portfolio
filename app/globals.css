@@ -24,6 +24,12 @@
   --container-content: 61rem;
 }
 
+/* Sans for long-form body paragraphs only (font-sans). Inline, so the utility
+   reads next/font's --font-inter (set on <html>) directly. */
+@theme inline {
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+}
+
 body {
   background-color: var(--color-bg);
   color: var(--color-fg);

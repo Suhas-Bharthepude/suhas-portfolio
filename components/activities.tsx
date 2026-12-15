@@ -19,6 +19,9 @@ const ACTIVITIES: Activity[] = [
     location: "Boston, MA",
     dates: "Sep 2026 — Present",
     current: true,
+    bullets: [
+      "Joined through a quant research take-home; ran the tokenized stock weekend gap study with a teammate",
+    ],
   },
 ];
 
@@ -45,15 +48,15 @@ export function Activities() {
   return (
     <section
       id="activities"
-      className="scroll-mt-24 px-6 py-24 md:px-12 md:py-32 lg:px-6 xl:px-42"
+      className="scroll-mt-24 px-6 py-12 md:px-12 md:py-16 lg:px-6 xl:px-42"
     >
       <div className="mx-auto max-w-content">
         <motion.header {...reveal(0)}>
-          <h2 className="font-mono text-sm text-fg-faint">
-            <span aria-hidden="true">{"> "}</span>activities
+          <h2 className="font-mono text-lg font-medium text-fg md:text-xl">
+            <span aria-hidden="true" className="text-amber">{"> "}</span>activities
           </h2>
           <p className="mt-1 font-mono text-sm text-fg-faint">
-            {ACTIVITIES.length} {ACTIVITIES.length === 1 ? "role" : "roles"}
+            {ACTIVITIES.length} {ACTIVITIES.length === 1 ? "club" : "clubs"}
           </p>
         </motion.header>
 

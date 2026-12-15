@@ -8,7 +8,18 @@ import { usePrefersReducedMotion } from "@/lib/use-prefers-reduced-motion";
 
 const NAME = "Suhas Bharthepude";
 const RESUME_URL = "/Suhas-Bharthepude-Resume.pdf";
+const GITHUB_URL = "https://github.com/Suhas-Bharthepude";
+const EMAIL = "bharthepude.s@northeastern.edu";
 const ROLE = "cs + business @ northeastern // ml systems and full-stack";
+
+// The site's button styles (same as the resume section): amber fill for the
+// primary action, hairline outline for the rest. The outline buttons get the
+// page background (bg-bg) so the trading chart behind the hero doesn't show
+// through their labels.
+const BUTTON_BASE =
+  "inline-flex min-h-[44px] items-center justify-center rounded-md px-4 py-2 font-mono text-sm transition-colors";
+const BUTTON_PRIMARY = `${BUTTON_BASE} bg-amber font-medium text-bg hover:bg-amber-dim`;
+const BUTTON_OUTLINE = `${BUTTON_BASE} border border-line bg-bg text-fg-dim hover:border-amber hover:text-amber`;
 
 // The three terminal lines, typed strictly in order, top to bottom. `prefix`
 // is shown statically (the faint prompt); `typed` is printed character by
@@ -163,6 +174,11 @@ export function Hero() {
   // layout shifts as characters print), with the typed substring overlaid and
   // the blinking cursor trailing it. The whole visual is aria-hidden; the plain
   // text is exposed separately (sr-only here, aria-label on the h1).
+  //
+  // The cursor hangs off a zero-width anchor: it takes no room in the line,
+  // so it never wraps onto a line of its own (the overlay is exactly as wide
+  // as the text, which left no room for a real-width cursor). It is drawn
+  // just past the last character instead.
   const renderTyped = (lineIndex: number, prefix: string, typed: string) => (
     <span aria-hidden="true" className="relative inline-block">
       <span className="invisible">
@@ -173,16 +189,20 @@ export function Hero() {
         {prefix}
         {typed.slice(0, shownCounts[lineIndex])}
         {cursorLine === lineIndex && (
-          <span className="hero-cursor ml-2 h-[1em] w-[0.6em] bg-amber align-[-0.12em]" />
+          <span className="relative inline-block h-[1em] w-0 align-[-0.12em]">
+            <span className="hero-cursor absolute left-2 top-0 h-full w-[0.6em] bg-amber" />
+          </span>
         )}
       </span>
     </span>
   );
 
   return (
+    // overflow-x-clip: the cursor can briefly hang past the full-width name
+    // while it types; never let that widen the page.
     <section
       id="home"
-      className="relative flex min-h-screen flex-col px-6 py-16 md:px-12 lg:px-6 xl:px-42"
+      className="relative flex min-h-screen flex-col overflow-x-clip px-6 py-16 md:px-12 lg:px-6 xl:px-42"
     >
       {/* Decorative animated trading-floor layer, behind all content (spans
           the full section width; only the content below is centered) */}
@@ -212,34 +232,56 @@ export function Hero() {
             <span className="sr-only">{ROLE}</span>
             {renderTyped(2, "", ROLE)}
           </p>
+
+          {/* 4. Quick actions, fade in once typing completes. Keyed on skip:
+              skip is only known after hydration, and changing props can't
+              cancel the already-scheduled fade, so remount to show them
+              immediately when skipping. */}
+          <motion.div
+            key={skip ? "static" : "fade"}
+            {...fadeIn(STATUS_DELAY)}
+            className="mt-8 flex flex-wrap items-center gap-3"
+          >
+            <a
+              href={RESUME_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Resume PDF (opens in a new tab)"
+              className={BUTTON_PRIMARY}
+            >
+              {"> resume"}
+            </a>
+            <a
+              href={GITHUB_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="GitHub profile (opens in a new tab)"
+              className={BUTTON_OUTLINE}
+            >
+              {"> github"}
+            </a>
+            <a
+              href={`mailto:${EMAIL}`}
+              aria-label={`Email ${EMAIL}`}
+              className={BUTTON_OUTLINE}
+            >
+              {"> email"}
+            </a>
+          </motion.div>
         </div>
 
-        {/* 4. Status lines + resume link, near the bottom, fade in last.
-            Keyed on skip: skip is only known after hydration, and changing
-            props can't cancel the already-scheduled fade, so remount to show
-            it immediately when skipping. */}
+        {/* 5. Status lines near the bottom, fading in with the actions (same
+            remount-on-skip keying as above) */}
         <motion.div key={skip ? "static" : "fade"} {...fadeIn(STATUS_DELAY)}>
           <p className="text-sm text-fg-faint">
             {"> "}
             <span className="text-amber">next</span>: ai procurement intern @
             elevance health (summer 2027)
           </p>
-          <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-2">
-            <p className="text-sm text-fg-faint">
-              {"> "}
-              <span className="text-amber">open</span> to fall 2027 co-ops
-            </p>
-            <a
-              href={RESUME_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="Resume PDF (opens in a new tab)"
-              className="inline-flex min-h-[44px] items-center gap-1 text-sm text-fg-dim underline-offset-4 transition-colors hover:text-amber hover:underline"
-            >
-              resume
-              <span aria-hidden="true">↗</span>
-            </a>
-          </div>
+          <p className="text-sm text-fg-faint">
+            {"> "}
+            <span className="text-amber">open</span> to fall 2027 co-ops
+          </p>
         </motion.div>
       </div>
     </section>

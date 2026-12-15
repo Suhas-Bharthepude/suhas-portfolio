@@ -10,6 +10,7 @@ type SectionLink = { id: string; label: string };
 const SECTIONS: SectionLink[] = [
   { id: "education", label: "Education" },
   { id: "experience", label: "Experience" },
+  { id: "activities", label: "Activities" },
   { id: "publications", label: "Publications" },
   { id: "projects", label: "Projects" },
   { id: "skills", label: "Skills" },
@@ -137,9 +138,11 @@ export function Navbar() {
               Suhas Bharthepude
             </a>
 
-            {/* Desktop links + social icons */}
-            <div className="hidden items-center gap-8 lg:flex">
-              <ul className="flex items-center gap-6">
+            {/* Desktop links + social icons. The row is capped at 61rem at
+                every width, so eight links fit only at text-xs (the rail's
+                label size) with these gaps. */}
+            <div className="hidden items-center gap-6 lg:flex">
+              <ul className="flex items-center gap-5">
                 {SECTIONS.map((section) => {
                   const isActive = active === section.id;
                   return (
@@ -147,7 +150,7 @@ export function Navbar() {
                       <a
                         href={`#${section.id}`}
                         aria-current={isActive ? "true" : undefined}
-                        className={`border-b-2 pb-0.5 text-sm transition-colors ${
+                        className={`border-b-2 pb-0.5 text-xs transition-colors ${
                           isActive
                             ? "border-amber text-amber"
                             : "border-transparent text-fg-dim hover:text-amber"

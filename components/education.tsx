@@ -55,12 +55,12 @@ export function Education() {
   return (
     <section
       id="education"
-      className="scroll-mt-24 px-6 py-24 md:px-12 md:py-32 lg:px-6 xl:px-42"
+      className="scroll-mt-24 px-6 py-12 md:px-12 md:py-16 lg:px-6 xl:px-42"
     >
       <div className="mx-auto max-w-content">
         <motion.header {...reveal(0)}>
-          <h2 className="font-mono text-sm text-fg-faint">
-            <span aria-hidden="true">{"> "}</span>education
+          <h2 className="font-mono text-lg font-medium text-fg md:text-xl">
+            <span aria-hidden="true" className="text-amber">{"> "}</span>education
           </h2>
         </motion.header>
 

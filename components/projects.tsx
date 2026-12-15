@@ -29,7 +29,7 @@ const PROJECTS: Project[] = [
       "https://github.com/sheng-tianNU/weekend-token-gap/blob/main/docs/report/weekend_token_gap_report.pdf",
     stack: ["Python", "pandas", "pytest", "GitHub Actions"],
     summary:
-      "Tokenized stocks are digital versions of real stocks that keep trading on weekends, when the stock market is closed. With Justin Sheng in Disrupt Quant, I tested whether those weekend prices predict where the real stock opens on Monday, and whether the part they miss can be traded after costs. I owned the token side: the GeckoTerminal data fetcher, a DefiLlama cross-check, the liquidity filter, merging the token and stock data, the signal tests, the backtest and verdict, and the project guide. Across 141 ticker-weekends, the token called the direction of Monday's open 88.7% of the time, but the stock's own premarket price predicted it far better, and the trade lost about 29 basis points per trade after real costs. We reported it as predictive but not tradeable, with every rule fixed before any return was computed.",
+      "Tokenized stocks are digital versions of real stocks that keep trading on weekends, so in Disrupt Quant we tested whether those weekend prices predict where the real stock opens on Monday, and whether the part they miss can be traded after costs. Every rule was fixed before any return was computed, and the stock's own premarket price predicted the direction of Monday's open far better than the token did.",
     highlights: [
       "Token-side data pipeline from GeckoTerminal minute data, cross-checked against DefiLlama, with a liquidity filter",
       "Signal tests and a trade backtest with real bid-ask costs",
@@ -64,7 +64,7 @@ const PROJECTS: Project[] = [
       "Render",
     ],
     summary:
-      "CivicLens Dispatch is a platform I built solo that turns messy emergency reports into structured incident records. A report can come in as text, audio, or an image, and the system classifies it by incident type and severity, gives it a risk score from 0 to 1, and writes a one-sentence summary a dispatcher can scan. It runs four Hugging Face models, Whisper for transcription, DETR for image object detection, and two BART models for classification and summarization, all run concurrently with asyncio. The part I care about most is the async design, the submission API returns in milliseconds by handing the AI work off to background tasks, so the interface never freezes while the models run and results stream in as they finish. It is a full stack build on React and FastAPI with Postgres on Neon, JWT auth with role-based access, deployed on Vercel and Render.",
+      "CivicLens Dispatch turns messy emergency reports into structured incident records a dispatcher can scan. Whisper transcribes audio, DETR detects objects in images, and two BART models handle classification and summarization, with results streaming into the interface as they finish so it never freezes while the models run.",
     highlights: [
       "Four Hugging Face models run concurrently via asyncio for text, audio, and image",
       "Submission API returns in milliseconds by offloading inference to background tasks",
@@ -72,7 +72,7 @@ const PROJECTS: Project[] = [
       "JWT auth with role-based access, live incident feed, analytics endpoints",
       "Public MIT-licensed repo with a live demo and prefilled demo login",
       "Keyword rules force critical cases like \"not breathing\" to high severity, added after finding the classifier underestimated extreme reports",
-      "5-test Playwright end-to-end suite that caught a frontend-backend mismatch hiding every API error from users",
+      "Playwright end-to-end suite that caught a frontend-backend mismatch hiding every API error from users",
       "Deployed with Docker on Vercel and Render",
     ],
   },
@@ -125,12 +125,12 @@ export function Projects() {
   return (
     <section
       id="projects"
-      className="scroll-mt-24 px-6 py-24 md:px-12 md:py-32 lg:px-6 xl:px-42"
+      className="scroll-mt-24 px-6 py-12 md:px-12 md:py-16 lg:px-6 xl:px-42"
     >
       <div className="mx-auto max-w-content">
         <motion.header {...reveal(0)}>
-          <h2 className="font-mono text-sm text-fg-faint">
-            <span aria-hidden="true">{"> "}</span>projects
+          <h2 className="font-mono text-lg font-medium text-fg md:text-xl">
+            <span aria-hidden="true" className="text-amber">{"> "}</span>projects
           </h2>
           <p className="mt-1 font-mono text-sm text-fg-faint">
             {PROJECTS.length} selected
@@ -160,8 +160,8 @@ export function Projects() {
               </h3>
               <p className="mt-2 text-sm text-fg-dim">{project.tagline}</p>
 
-              {/* Plain-language summary */}
-              <p className="mt-4 text-base leading-relaxed text-fg-dim">
+              {/* Plain-language summary (sans, for long-form reading) */}
+              <p className="mt-4 font-sans text-base leading-relaxed text-fg-dim">
                 {project.summary}
               </p>
 
