@@ -7,19 +7,23 @@ import { Projects } from "@/components/projects";
 import { Skills } from "@/components/skills";
 import { Resume } from "@/components/resume";
 import { Contact } from "@/components/contact";
+import { ScrollRail } from "@/components/scroll-rail";
 
 export default function Home() {
   return (
-    <main id="main-content">
-      <Hero />
-      <Education />
-      <Experience />
-      <Activities />
-      <Publications />
-      <Projects />
-      <Skills />
-      <Resume />
-      <Contact />
-    </main>
+    <>
+      <ScrollRail />
+      <main id="main-content">
+        <Hero />
+        <Education />
+        <Experience />
+        <Activities />
+        <Publications />
+        <Projects />
+        <Skills />
+        <Resume />
+        <Contact />
+      </main>
+    </>
   );
 }

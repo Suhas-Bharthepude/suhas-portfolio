@@ -16,6 +16,12 @@
   --color-amber-dim: #b37b00;
 
   --font-mono: "JetBrains Mono", "Berkeley Mono", ui-monospace, monospace;
+
+  /* layout: the centered content column (max-w-content). 61rem is the
+     navbar's inner width (max-w-5xl minus px-6 each side). Sections use the
+     navbar's px-6 from lg, so their left edges line up with the navbar brand;
+     xl:px-42 then reserves the gutter for the scroll rail. */
+  --container-content: 61rem;
 }
 
 body {

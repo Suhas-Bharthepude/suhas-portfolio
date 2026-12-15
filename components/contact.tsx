@@ -135,15 +135,15 @@ export function Contact() {
   return (
     <section
       id="contact"
-      className="scroll-mt-24 px-6 py-24 md:px-12 md:py-32 lg:px-20"
+      className="scroll-mt-24 px-6 py-24 md:px-12 md:py-32 lg:px-6 xl:px-42"
     >
-      <div className="max-w-4xl">
+      <div className="mx-auto max-w-content">
         <motion.header {...reveal(0)}>
           <h2 className="font-mono text-sm text-fg-faint">
             <span aria-hidden="true">{"> "}</span>contact
           </h2>
           <p className="mt-3 text-base text-fg-dim">
-            Open to spring and fall co-ops in AI and software engineering.
+            Open to fall 2027 co-ops in AI and software engineering.
             Happy to talk.
           </p>
         </motion.header>

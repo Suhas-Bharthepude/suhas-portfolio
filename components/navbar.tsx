@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
+import { useActiveSection } from "@/lib/use-active-section";
 import { usePrefersReducedMotion } from "@/lib/use-prefers-reduced-motion";
 
 type SectionLink = { id: string; label: string };
@@ -93,32 +94,9 @@ function externalProps(external: boolean) {
 
 export function Navbar() {
   const [open, setOpen] = useState(false);
-  const [active, setActive] = useState<string | null>(null);
+  // Highlight the section currently in view (shared with the scroll rail).
+  const active = useActiveSection();
   const reduce = usePrefersReducedMotion();
-
-  // Highlight the section currently in view. Sections may not exist yet,
-  // so we observe only the targets that are actually present.
-  useEffect(() => {
-    const elements = SECTIONS.map((s) => document.getElementById(s.id)).filter(
-      (el): el is HTMLElement => el !== null,
-    );
-    if (elements.length === 0) return;
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        const visible = entries.filter((entry) => entry.isIntersecting);
-        if (visible.length === 0) return;
-        visible.sort(
-          (a, b) => a.boundingClientRect.top - b.boundingClientRect.top,
-        );
-        setActive(visible[0].target.id);
-      },
-      { rootMargin: "-45% 0px -45% 0px", threshold: 0 },
-    );
-
-    elements.forEach((el) => observer.observe(el));
-    return () => observer.disconnect();
-  }, []);
 
   // Close the mobile menu on Escape.
   useEffect(() => {

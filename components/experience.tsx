@@ -14,6 +14,15 @@ type Experience = {
 
 const EXPERIENCE: Experience[] = [
   {
+    title: "Incoming AI Procurement Intern",
+    org: "Elevance Health",
+    location: "Woburn, MA",
+    dates: "Summer 2027",
+    bullets: [
+      "Will join the Technology Sourcing team to build AI agents that automate procurement and sourcing workflows, working with vendor and contract data alongside procurement staff",
+    ],
+  },
+  {
     title: "Machine Learning Research Intern",
     org: "MIG Lab, Northeastern University",
     location: "New York, NY",
@@ -78,9 +87,9 @@ export function Experience() {
   return (
     <section
       id="experience"
-      className="scroll-mt-24 px-6 py-24 md:px-12 md:py-32 lg:px-20"
+      className="scroll-mt-24 px-6 py-24 md:px-12 md:py-32 lg:px-6 xl:px-42"
     >
-      <div className="max-w-4xl">
+      <div className="mx-auto max-w-content">
         <motion.header {...reveal(0)}>
           <h2 className="font-mono text-sm text-fg-faint">
             <span aria-hidden="true">{"> "}</span>experience

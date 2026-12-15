@@ -182,13 +182,15 @@ export function Hero() {
   return (
     <section
       id="home"
-      className="relative flex min-h-screen flex-col px-6 py-16 md:px-12 lg:px-20"
+      className="relative flex min-h-screen flex-col px-6 py-16 md:px-12 lg:px-6 xl:px-42"
     >
-      {/* Decorative animated trading-floor layer, behind all content */}
+      {/* Decorative animated trading-floor layer, behind all content (spans
+          the full section width; only the content below is centered) */}
       <TradingBackground />
 
-      {/* All hero content sits above the background */}
-      <div className="relative z-10 flex flex-1 flex-col">
+      {/* All hero content sits above the background, in the shared centered
+          content column */}
+      <div className="relative z-10 mx-auto flex w-full max-w-content flex-1 flex-col">
         {/* Centered stack: prompt, name, role */}
         <div className="flex flex-1 flex-col justify-center">
           {/* 1. Terminal prompt, whoami types in */}
@@ -200,7 +202,7 @@ export function Hero() {
           {/* 2. Name as h1, types out as terminal output after the command */}
           <h1
             aria-label="Suhas Bharthepude"
-            className="mt-4 text-6xl font-extrabold tracking-tight text-fg md:text-8xl"
+            className="mt-4 text-5xl font-extrabold tracking-tight text-fg sm:text-6xl md:text-8xl"
           >
             {renderTyped(1, "", NAME)}
           </h1>
@@ -212,29 +214,32 @@ export function Hero() {
           </p>
         </div>
 
-        {/* 4. Status line + resume link, near the bottom, fades in last.
+        {/* 4. Status lines + resume link, near the bottom, fade in last.
             Keyed on skip: skip is only known after hydration, and changing
             props can't cancel the already-scheduled fade, so remount to show
             it immediately when skipping. */}
-        <motion.div
-          key={skip ? "static" : "fade"}
-          {...fadeIn(STATUS_DELAY)}
-          className="flex flex-wrap items-center justify-between gap-x-6 gap-y-2"
-        >
+        <motion.div key={skip ? "static" : "fade"} {...fadeIn(STATUS_DELAY)}>
           <p className="text-sm text-fg-faint">
             {"> "}
-            <span className="text-amber">open</span> to spring and fall co-ops
+            <span className="text-amber">next</span>: ai procurement intern @
+            elevance health (summer 2027)
           </p>
-          <a
-            href={RESUME_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="Resume PDF (opens in a new tab)"
-            className="inline-flex min-h-[44px] items-center gap-1 text-sm text-fg-dim underline-offset-4 transition-colors hover:text-amber hover:underline"
-          >
-            resume
-            <span aria-hidden="true">↗</span>
-          </a>
+          <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-2">
+            <p className="text-sm text-fg-faint">
+              {"> "}
+              <span className="text-amber">open</span> to fall 2027 co-ops
+            </p>
+            <a
+              href={RESUME_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Resume PDF (opens in a new tab)"
+              className="inline-flex min-h-[44px] items-center gap-1 text-sm text-fg-dim underline-offset-4 transition-colors hover:text-amber hover:underline"
+            >
+              resume
+              <span aria-hidden="true">↗</span>
+            </a>
+          </div>
         </motion.div>
       </div>
     </section>
