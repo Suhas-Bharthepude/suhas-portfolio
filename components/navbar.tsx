@@ -138,11 +138,12 @@ export function Navbar() {
               Suhas Bharthepude
             </a>
 
-            {/* Desktop links + social icons. The row is capped at 61rem at
-                every width, so eight links fit only at text-xs (the rail's
-                label size) with these gaps. */}
-            <div className="hidden items-center gap-6 lg:flex">
-              <ul className="flex items-center gap-5">
+            {/* Desktop section links only. The row is capped at 61rem at
+                every width, and all eight links fit at text-sm only without
+                the social icons, which stay in the mobile menu (and in the
+                contact section). */}
+            <div className="hidden items-center gap-8 lg:flex">
+              <ul className="flex items-center gap-6">
                 {SECTIONS.map((section) => {
                   const isActive = active === section.id;
                   return (
@@ -150,7 +151,7 @@ export function Navbar() {
                       <a
                         href={`#${section.id}`}
                         aria-current={isActive ? "true" : undefined}
-                        className={`border-b-2 pb-0.5 text-xs transition-colors ${
+                        className={`border-b-2 pb-0.5 text-sm transition-colors ${
                           isActive
                             ? "border-amber text-amber"
                             : "border-transparent text-fg-dim hover:text-amber"
@@ -162,20 +163,6 @@ export function Navbar() {
                   );
                 })}
               </ul>
-
-              <div className="flex items-center gap-1">
-                {SOCIALS.map((social) => (
-                  <a
-                    key={social.href}
-                    href={social.href}
-                    aria-label={social.label}
-                    {...externalProps(social.external)}
-                    className="rounded-md p-2 text-fg-dim transition-colors hover:text-amber"
-                  >
-                    {social.icon}
-                  </a>
-                ))}
-              </div>
             </div>
 
             {/* Mobile hamburger */}

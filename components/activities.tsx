@@ -20,7 +20,7 @@ const ACTIVITIES: Activity[] = [
     dates: "Sep 2026 — Present",
     current: true,
     bullets: [
-      "Joined through a quant research take-home; ran the tokenized stock weekend gap study with a teammate",
+      "Got in through a research take-home where I built and tested a market-neutral short-term reversal trading strategy, then ran the tokenized stock weekend gap study with a teammate",
     ],
   },
 ];

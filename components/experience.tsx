@@ -28,7 +28,7 @@ const EXPERIENCE: Experience[] = [
     location: "New York, NY",
     dates: "Nov 2025 — Aug 2026",
     bullets: [
-      "Co-authored XSSR, a label-efficient method for chest X-ray segmentation accepted to AIiH 2026 (Springer LNCS)",
+      "Co-authored XSSR, a label-efficient method for medical image segmentation accepted to AIiH 2026 (Springer LNCS)",
       "In my lung segmentation experiments, trained a masked autoencoder in PyTorch on 138 unlabeled X-rays and built a novelty and diversity scoring method that picked the 50 most useful images to label instead of all 400, reaching 0.941 Dice vs. 0.965 for a fully supervised model (87.5% less labeling)",
       "Diagnosed cross-hospital domain shift with t-SNE and validated generalization on 100 held-out test images",
     ],

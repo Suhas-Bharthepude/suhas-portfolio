@@ -29,7 +29,7 @@ const PROJECTS: Project[] = [
       "https://github.com/sheng-tianNU/weekend-token-gap/blob/main/docs/report/weekend_token_gap_report.pdf",
     stack: ["Python", "pandas", "pytest", "GitHub Actions"],
     summary:
-      "Tokenized stocks are digital versions of real stocks that keep trading on weekends, so in Disrupt Quant we tested whether those weekend prices predict where the real stock opens on Monday, and whether the part they miss can be traded after costs. Every rule was fixed before any return was computed, and the stock's own premarket price predicted the direction of Monday's open far better than the token did.",
+      "Tokenized stocks are digital versions of real stocks that keep trading on weekends, so with Justin Sheng in Disrupt Quant I tested whether those weekend prices predict where the real stock opens on Monday and whether the leftover move can be traded after costs. I owned the token side, from the data pipeline to the backtest, and every rule was fixed before any return was computed.",
     highlights: [
       "Token-side data pipeline from GeckoTerminal minute data, cross-checked against DefiLlama, with a liquidity filter",
       "Signal tests and a trade backtest with real bid-ask costs",
